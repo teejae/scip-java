@@ -28,7 +28,6 @@ java_plugin(
 	],
 )
 
-
 java_library(
 	name = "semanticdb-javac",
 	srcs = glob(["src/main/java/**/*.java"]),
@@ -36,6 +35,6 @@ java_library(
 	deps = [
 		"//semanticdb-java/src/main/protobuf:semanticdb_java_proto",
 		"//semanticdb-java",
-		":javac-import",
+		# ":javac-import",
 	],
 )
