@@ -18,7 +18,7 @@ string_flag(
 
 java_import(
     name = "javac-import",
-    jars = ["@bazel_tools//third_party/java/jdk/langtools:javac_jar"],
+    jars = ["@bazel_tools//tools/jdk:current_java_runtime"],
 )
 
 java_plugin(
@@ -28,14 +28,13 @@ java_plugin(
 	],
 )
 
-
 java_library(
 	name = "semanticdb-javac",
 	srcs = glob(["src/main/java/**/*.java"]),
 	resources = ["src/main/resources/META-INF/services/com.sun.source.util.Plugin"],
 	deps = [
-                "//semanticdb-java/src/main/protobuf:semanticdb_java_proto",
+		"//semanticdb-java/src/main/protobuf:semanticdb_java_proto",
 		"//semanticdb-java",
-		":javac-import",
+		# ":javac-import",
 	],
 )
